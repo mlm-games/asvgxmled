@@ -140,13 +140,7 @@ fn nav_items(session: &Rc<Session>) -> Vec<NavItem> {
 }
 
 fn menu_item(text: &'static str, action: Rc<dyn Fn()>) -> DropdownMenuEntry {
-    DropdownMenuEntry::Item(DropdownMenuItem {
-        text: text.into(),
-        leading_icon: None,
-        trailing_icon: None,
-        on_click: action,
-        enabled: true,
-    })
+    DropdownMenuEntry::Item(DropdownMenuItem::new(text, move || action()))
 }
 
 fn top_bar(session: &Rc<Session>) -> View {
